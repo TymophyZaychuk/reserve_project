@@ -5,7 +5,18 @@ from booking_app.models import *
 # Create your views here.
 def home(request):
     hotels = Hotel.objects.all()
-    return render(request,'home.html',{'hotels':hotels})
+    query = request.GET.get('q', '')
+    selected_room_type = request.GET.get('room_type', '')
+    if query:
+        hotels = hotels.filter(hotel_city__icontains=query)
+    if selected_room_type:
+        hotels = hotels.filter(room_type=selected_room_type)
+
+    return render(request, 'home.html', {
+        'hotels': hotels,
+        'query': query,
+        'selected_room_type': selected_room_type,
+    })
 
 
 def hotel_page(request, hotel_id):

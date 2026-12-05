@@ -17,6 +17,7 @@ class Hotel(models.Model):
     price_per_night = models.DecimalField(max_digits=10, decimal_places=2)
     description = models.TextField()
     image = models.ImageField(upload_to='hotels/', null=True, blank=True)
+    hotel_city = models.CharField(max_length=100, null=True, blank=True)
     def __str__(self):
         return self.hotel_name
 
